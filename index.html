@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pookie Invites 💌</title>
+  <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&family=Dancing+Script:wght@700&family=Caveat:wght@700&family=Comfortaa:wght@700&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; box-sizing: border-box; }
+    body { 
+      background: #ffeef8;
+      min-height: 100vh; padding: 20px; 
+      font-family: 'Quicksand', sans-serif;
+      display: flex; gap: 25px; flex-wrap: wrap; justify-content: center;
+    }
+    .controls {
+      background: white; padding: 25px; border-radius: 25px; 
+      width: 350px; box-shadow: 0 10px 40px rgba(255,182,193,.4);
+      border: 3px dashed #ffb6c1;
+    }
+    .controls h2 { 
+      font-family: 'Pacifico', cursive; color: #ff69b4; 
+      font-size: 2rem; margin-bottom: 20px; text-align: center;
+    }
+    .controls label { 
+      font-weight: 600; color: #ff1493; font-size: 14px; 
+      display: block; margin-top: 12px;
+    }
+    .controls input, .controls select, .controls textarea {
+      width: 100%; padding: 12px; margin: 6px 0 10px;
+      border: 2px solid #ffd1dc; border-radius: 15px; 
+      font-family: 'Quicksand'; font-size: 14px; outline: none;
+    }
+    .controls input:focus, .controls select:focus, .controls textarea:focus {
+      border-color: #ff69b4;
+    }
+    .btn-group { display: flex; gap: 10px; margin-top: 15px; }
+    .controls button {
+      flex: 1; padding: 14px; border: none; border-radius: 15px;
+      background: linear-gradient(135deg, #ff9a9e, #fecfef); 
+      color: white; font-weight: 700; cursor: pointer;
+      font-family: 'Quicksand'; font-size: 15px;
+    }
+    .controls button:hover { transform: scale(1.05); }
+    
+    .sticker-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); 
+      gap: 8px; margin: 10px 0;
+    }
+    .sticker {
+      font-size: 28px; padding: 8px; border-radius: 12px;
+      background: #fff5f8; cursor: pointer; text-align: center;
+      border: 2px solid transparent;
+    }
+    .sticker:hover, .sticker.active { border-color: #ff69b4; transform: scale(1.1); }
+    
+    #cardWrapper { position: relative; }
+    #card {
+      width: 400px; height: 600px; border-radius: 30px;
+      padding: 35px; text-align: center; position: relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,.15);
+      display: flex; flex-direction: column; justify-content: center;
+      overflow: hidden;
+    }
+    #cardBg { position: absolute; inset: 0; z-index: 0; }
+    #cardContent { position: relative; z-index: 2; }
+    #card h1 { font-size: 2.8rem; margin: 10px 0; line-height: 1.1; }
+    #card h2 { font-size: 1.8rem; margin: 12px 0; }
+    #card p { font-size: 1.05rem; margin: 8px 0; line-height: 1.5; }
+    .mainSticker { font-size: 5rem; margin: 15px 0; }
+    .cornerSticker { 
+      position: absolute; font-size: 2.5rem; z-index: 1;
+      opacity: 0.8;
+    }
+    .corner1 { top: 20px; left: 20px; transform: rotate(-15deg); }
+    .corner2 { top: 20px; right: 20px; transform: rotate(15deg); }
+    .corner3 { bottom: 20px; left: 20px; transform: rotate(15deg); }
+    .corner4 { bottom: 20px; right: 20px; transform: rotate(-15deg); }
+  </style>
+</head>
+<body>
+  <div class="controls">
+    <h2>Pookie Invites 💌</h2>
+    
+    <label>🎀 Choose Template</label>
+    <select id="theme">
+      <option value="bday1">🎂 Pink Birthday</option>
+      <option value="bday2">🦄 Unicorn Birthday</option>
+      <option value="bday3">🌈 Rainbow Party</option>
+      <option value="wedding1">💍 Blush Wedding</option>
+      <option value="wedding2">💒 Floral Wedding</option>
+      <option value="baby">👶 Baby Shower</option>
+      <option value="farewell">✈️ Farewell Party</option>
+      <option value="party1">🎉 Neon Party</option>
+      <option value="party2">🪩 Disco Night</option>
+      <option value="valentine">💕 Valentine Date</option>
+      <option value="grad">🎓 Graduation</option>
+      <option value="diwali">🪔 Diwali Bash</option>
+    </select>
+    
+    <label>✨ Font Style</label>
+    <select id="font">
+      <option value="Pacifico">Pacifico - Cute</option>
+      <option value="Dancing Script">Dancing Script - Fancy</option>
+      <option value="Caveat">Caveat - Handwritten</option>
+      <option value="Comfortaa">Comfortaa - Bubbly</option>
+      <option value="Shadows Into Light">Shadows - Quirky</option>
+      <option value="Quicksand">Quicksand - Clean</option>
+    </select>
+    
+    <label>🌸 Add Stickers</label>
+    <div class="sticker-grid" id="stickerGrid">
+      <div class="sticker" onclick="setSticker('🎂')">🎂</div>
+      <div class="sticker" onclick="setSticker('🎈')">🎈</div>
+      <div class="sticker" onclick="setSticker('🎁')">🎁</div>
+      <div class="sticker" onclick="setSticker('💖')">💖</div>
+      <div class="sticker" onclick="setSticker('🌸')">🌸</div>
+      <div class="sticker" onclick="setSticker('🦄')">🦄</div>
+      <div class="sticker" onclick="setSticker('🌟')">🌟</div>
+      <div class="sticker" onclick="setSticker('🎊')">🎊</div>
+      <div class="sticker" onclick="setSticker('🍰')">🍰</div>
+      <div class="sticker" onclick="setSticker('💍')">💍</div>
+    </div>
+    
+    <label>👑 Name</label>
+    <input id="name" type="text" placeholder="Siddhi" value="Pookie">
+    
+    <label>📅 Date & Time</label>
+    <input id="date" type="datetime-local">
+    
+    <label>📍 Venue</label>
+    <input id="venue" type="text" placeholder="Cafe Love" value="Jalgaon">
+    
+    <label>💌 Message</label>
+    <textarea id="msg" rows="2" placeholder="Join us!">Can't wait to celebrate with you! 🥳</textarea>
+    
+    <div class="btn-group">
+      <button onclick="downloadCard()">📥 Download</button>
+      <button onclick="randomTheme()">🎲 Surprise</button>
+    </div>
+  </div>
+
+  <div id="cardWrapper">
+    <div id="card">
+      <div id="cardBg"></div>
+      <div class="cornerSticker corner1">✨</div>
+      <div class="cornerSticker corner2">💖</div>
+      <div class="cornerSticker corner3">🌸</div>
+      <div class="cornerSticker corner4">🎈</div>
+      <div id="cardContent">
+        <div class="mainSticker" id="mainEmoji">🎂</div>
+        <p>You're Invited To</p>
+        <h1 id="cardName">Pookie's</h1>
+        <h2 id="cardEvent">Birthday Bash</h2>
+        <p id="cardDate">📅 Coming Soon</p>
+        <p id="cardVenue">📍 Jalgaon</p>
+        <p id="cardMsg">Can't wait to celebrate with you! 🥳</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const themes = {
+      bday1: { bg: 'linear-gradient(135deg, #ff9a9e, #fecfef)', emoji: '🎂', event: 'Birthday Bash', corner: '💖' },
+      bday2: { bg: 'linear-gradient(135deg, #e0c3fc, #8ec5fc)', emoji: '🦄', event: 'Magical Birthday', corner: '🌈' },
+      bday3: { bg: 'linear-gradient(135deg, #fbc2eb, #a6c1ee)', emoji: '🌈', event: 'Rainbow Party', corner: '✨' },
+      wedding1: { bg: 'linear-gradient(135deg, #ffecd2, #fcb69f)', emoji: '💍', event: 'Wedding Day', corner: '🌸' },
+      wedding2: { bg: 'linear-gradient(135deg, #fdfcfb, #e2d1c3)', emoji: '💒', event: 'Shaadi Mubarak', corner: '🌺' },
+      baby: { bg: 'linear-gradient(135deg, #d4fc79, #96e6a1)', emoji: '👶', event: 'Baby Shower', corner: '🍼' },
+      farewell: { bg: 'linear-gradient(135deg, #a1c4fd, #c2e9fb)', emoji: '✈️', event: 'Farewell Party', corner: '👋' },
+      party1: { bg: 'linear-gradient(135deg, #f093fb, #f5576c)', emoji: '🎉', event: 'Party Night', corner: '🎊' },
+      party2: { bg: 'linear-gradient(135deg, #4facfe, #00f2fe)', emoji: '🪩', event: 'Disco Night', corner: '✨' },
+      valentine: { bg: 'linear-gradient(135deg, #ff758c, #ff7eb3)', emoji: '💕', event: 'Date Night', corner: '💘' },
+      grad: { bg: 'linear-gradient(135deg, #667eea, #764ba2)', emoji: '🎓', event: 'Graduation Party', corner: '🎉' },
+      diwali: { bg: 'linear-gradient(135deg, #f7971e, #ffd200)', emoji: '🪔', event: 'Diwali Bash', corner: '✨' }
+    };
+
+    let currentSticker = '🎂';
+
+    function setSticker(emoji) {
+      currentSticker = emoji;
+      document.querySelectorAll('.sticker').forEach(s => s.classList.remove('active'));
+      event.target.classList.add('active');
+      updateCard();
+    }
+
+    function updateCard() {
+      const theme = themes[document.getElementById('theme').value];
+      const font = document.getElementById('font').value;
+      const name = document.getElementById('name').value || 'Friend';
+      const date = document.getElementById('date').value;
+      const venue = document.getElementById('venue').value || 'My Place';
+      const msg = document.getElementById('msg').value;
+      
+      document.getElementById('cardBg').style.background = theme.bg;
+      document.getElementById('card').style.fontFamily = font + ', cursive';
+      document.getElementById('mainEmoji').textContent = currentSticker;
+      document.getElementById('cardName').textContent = name + "'s";
+      document.getElementById('cardEvent').textContent = theme.event;
+      document.getElementById('cardDate').textContent = '📅 ' + (date ? new Date(date).toLocaleString() : 'Coming Soon');
+      document.getElementById('cardVenue').textContent = '📍 ' + venue;
+      document.getElementById('cardMsg').textContent = msg;
+      
+      document.querySelectorAll('.cornerSticker').forEach(el => el.textContent = theme.corner);
+    }
+
+    function downloadCard() {
+      html2canvas(document.getElementById('card'), { scale: 2 }).then(canvas => {
+        const link = document.createElement('a');
+        link.download = 'pookie-invite.png';
+        link.href = canvas.toDataURL();
+        link.click();
+      });
+    }
+
+    function randomTheme() {
+      const keys = Object.keys(themes);
+      document.getElementById('theme').value = keys[Math.floor(Math.random() * keys.length)];
+      updateCard();
+    }
+
+    document.querySelectorAll('input, select, textarea').forEach(el => {
+      el.addEventListener('input', updateCard);
+    });
+    
+    // Set default date to today
+    document.getElementById('date').value = new Date().toISOString().slice(0, 16);
+    updateCard();
+  </script>
+</body>
+</html>
